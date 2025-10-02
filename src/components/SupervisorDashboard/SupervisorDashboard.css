@@ -1,0 +1,274 @@
+/* ========= Global Layout ========= */
+.supervisor-dashboard {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9fafb;
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+/* ========= Header ========= */
+.dashboard-header {
+  background: #2563eb; /* Blue */
+  color: white;
+  padding: 1.2rem 2rem;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dashboard-header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.header-info {
+  text-align: right;
+}
+
+.supervisor-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.current-date {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* ========= Container ========= */
+.dashboard-container {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ========= Section Styling ========= */
+section {
+  margin-bottom: 2rem;
+}
+
+section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #2563eb;
+  padding-left: 0.5rem;
+  color: #111827;
+}
+
+/* ========= Profile Section ========= */
+.profile-info p {
+  margin: 0.5rem 0;
+}
+
+.edit-button,
+.save-button,
+.cancel-button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.edit-button {
+  background: #2563eb;
+  color: #fff;
+}
+
+.edit-button:hover {
+  background: #1d4ed8;
+}
+
+.save-button {
+  background: #16a34a;
+  color: #fff;
+  margin-right: 0.5rem;
+}
+
+.save-button:hover {
+  background: #15803d;
+}
+
+.cancel-button {
+  background: #6b7280;
+  color: #fff;
+}
+
+.cancel-button:hover {
+  background: #4b5563;
+}
+
+.profile-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.profile-edit-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.profile-edit-form input {
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+}
+
+.profile-edit-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+
+/* ========= Daily Report Form ========= */
+.daily-report-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.daily-report-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.daily-report-form input,
+.daily-report-form textarea {
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.daily-report-form input:focus,
+.daily-report-form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+
+.daily-report-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.submit-button {
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-button:hover {
+  background: #1d4ed8;
+}
+
+/* ========= Reports Section ========= */
+.reports-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.report-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.report-header h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.status-badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.status-badge.completed {
+  background: #16a34a;
+}
+
+.status-badge.pending {
+  background: #f59e0b;
+}
+
+/* ========= Expense Summary ========= */
+.expense-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.expense-total h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.total-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.graph-placeholder {
+  width: 100%;
+  height: 150px;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* ========= Responsive ========= */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .header-info {
+    text-align: left;
+  }
+}
