@@ -272,3 +272,16 @@ section h2 {
     text-align: left;
   }
 }
+.logout-button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.logout-button:hover {
+  background: #a71d2a;
+}

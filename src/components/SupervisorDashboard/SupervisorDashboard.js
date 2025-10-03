@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './SupervisorDashboard.css';
 
-const SupervisorDashboard = () => {
+const SupervisorDashboard = ({ onLogout }) => {
   // Form state
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
@@ -18,8 +18,8 @@ const SupervisorDashboard = () => {
 
   // Profile state
   const [profile, setProfile] = useState({
-    name: "John Smith",
-    email: "john.smith@example.com",
+    name: "Anil",
+    email: "anil@gmail",
     phone: "+91 9876543210"
   });
   const [editMode, setEditMode] = useState(false);
@@ -32,12 +32,12 @@ const SupervisorDashboard = () => {
       d.setDate(d.getDate() - i);
       dates.push(d.toISOString().split('T')[0]);
     }
-    return dates.reverse(); // oldest first
+    return dates.reverse();
   };
 
   const last3Dates = getLastNDates(3);
 
-  // Initialize reports with placeholders
+  // Reports state
   const initialReports = last3Dates.map(date => ({
     date,
     boreholes: 0,
@@ -68,7 +68,6 @@ const SupervisorDashboard = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Find report index
     const reportIndex = reports.findIndex(r => r.date === formData.date);
     if (reportIndex === -1) {
       alert("Invalid date selected.");
@@ -98,7 +97,6 @@ const SupervisorDashboard = () => {
     setReports(updatedReports);
     alert("Report submitted successfully!");
 
-    // Reset form
     setFormData({
       date: new Date().toISOString().split('T')[0],
       projectName: '',
@@ -123,7 +121,6 @@ const SupervisorDashboard = () => {
     return new Date().toLocaleDateString('en-US', options);
   };
 
-  // Totals only for submitted reports
   const totalBoreholes = reports.reduce((sum, r) => r.submitted ? sum + r.boreholes : sum, 0);
   const totalDepth = reports.reduce((sum, r) => r.submitted ? sum + r.boreholeDepth : sum, 0);
   const totalExpense = reports.reduce((sum, r) => r.submitted ? sum + r.expense : sum, 0);
@@ -138,6 +135,8 @@ const SupervisorDashboard = () => {
             <p className="current-date">{getCurrentDate()}</p>
           </div>
         </div>
+        {/* 🔹 Logout button */}
+        <button className="logout-button" onClick={onLogout}>Logout</button>
       </header>
 
       <div className="dashboard-container">
@@ -242,7 +241,7 @@ const SupervisorDashboard = () => {
             ))}
           </div>
 
-          {/* Totals for submitted reports */}
+          {/* Totals */}
           <section className="expense-section">
             <h2>Summary</h2>
             <p><strong>Total Boreholes:</strong> {totalBoreholes}</p>
